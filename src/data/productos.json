@@ -73,7 +73,9 @@
         "images": [
             "margielaSneakers.jpg",
             "lateralMargielaSneaker.jpg"
-        ]
+        ],
+        "tallas": ["39", "40", "41", "42", "43", "44", "45"],
+        "tallasAgotadas": ["40", "44"]
     },
     {
         "id": "7",
@@ -87,7 +89,8 @@
             "lateralReverseMocka.jpg",
             "reversemocka.jpg"
         ],
-        "tallasAgotadas": ["S", "M"]
+        "tallas": ["39", "40", "41", "42", "43", "44", "45"],
+        "tallasAgotadas": ["39", "42"]
     },
     {
         "id": "8",
@@ -112,7 +115,9 @@
         "imageKey": "jordan1CJgreen.jpg",
         "images": [
             "jordan1CJgreen.jpg"
-        ]
+        ],
+        "tallas": ["39", "40", "41", "42", "43", "44", "45"],
+        "tallasAgotadas": ["41", "45"]
     },
     {
         "id": "10",
@@ -152,7 +157,8 @@
         "images": [
             "rickOwensbootsfront.jpg",
             "rickOwensbootslateral.jpg"
-        ]
+        ],
+        "tallas": ["39", "40", "41", "42", "43", "44", "45"]
     },
     {
         "id": "13",

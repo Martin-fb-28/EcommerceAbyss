@@ -12,6 +12,7 @@ import {
   Platform,
   Image,
   Animated,
+  ScrollView,
 } from 'react-native';
 import { useRouter } from 'expo-router';
 import Ionicons from '@expo/vector-icons/Ionicons';
@@ -22,6 +23,80 @@ import ProductCard, { Product } from '../components/ProductCard';
 import { useCart } from '../context/CartContext';
 
 const ITEMS_PER_PAGE = 4;
+const TYPE_FILTERS = [
+  'Todos',
+  'Camisas',
+  'Camisetas',
+  'Sudaderas',
+  'Pantalones',
+  'Shorts',
+  'Abrigos',
+  'Zapatos/Sneakers',
+] as const;
+const CLOTHING_SIZES = ['S', 'M', 'L', 'XL'] as const;
+const SHOE_SIZES = ['39', '40', '41', '42', '43', '44', '45'] as const;
+
+function getVisibleSizeFilters(selectedType: string): readonly string[] {
+  if (selectedType === 'Zapatos/Sneakers') return SHOE_SIZES;
+  if (selectedType === 'Todos') return [...CLOTHING_SIZES, ...SHOE_SIZES];
+  return CLOTHING_SIZES;
+}
+
+function matchesProductType(product: Product, selectedType: string): boolean {
+  if (selectedType === 'Todos') return true;
+  if (selectedType === 'Shorts') {
+    const nameLower = product.nombre.toLowerCase();
+    return (
+      product.categoria === 'Shorts' ||
+      nameLower.includes('short') ||
+      nameLower.includes('pantalón corto')
+    );
+  }
+  return product.categoria === selectedType;
+}
+
+function matchesProductSize(product: Product, selectedSize: string | null): boolean {
+  if (!selectedSize) return true;
+  const availableSizes = product.tallas || ['S', 'M', 'L', 'XL'];
+  const soldOutSizes = product.tallasAgotadas || [];
+  return availableSizes.includes(selectedSize) && !soldOutSizes.includes(selectedSize);
+}
+
+interface FilterChipProps {
+  label: string;
+  active: boolean;
+  onPress: () => void;
+  compact?: boolean;
+}
+
+function FilterChip({ label, active, onPress, compact = false }: FilterChipProps) {
+  const [isHovered, setIsHovered] = useState(false);
+
+  return (
+    <Pressable
+      onPress={onPress}
+      onHoverIn={() => setIsHovered(true)}
+      onHoverOut={() => setIsHovered(false)}
+      style={({ pressed }) => [
+        styles.filterChip,
+        compact && styles.filterChipCompact,
+        !active && isHovered && styles.filterChipHovered,
+        active && styles.filterChipActive,
+        pressed && styles.filterChipPressed,
+      ]}
+      accessibilityState={{ selected: active }}
+    >
+      <Text
+        style={[
+          styles.filterChipText,
+          active && styles.filterChipTextActive,
+        ]}
+      >
+        {label}
+      </Text>
+    </Pressable>
+  );
+}
 
 interface PaginationArrowButtonProps {
   direction: 'left' | 'right';
@@ -68,6 +143,8 @@ export default function Index() {
   const router = useRouter();
   const { addToCart, totalCount } = useCart();
   const [searchText, setSearchText] = useState('');
+  const [selectedType, setSelectedType] = useState<string>('Todos');
+  const [selectedSize, setSelectedSize] = useState<string | null>(null);
   const [currentPage, setCurrentPage] = useState(1);
   const [addedMessage, setAddedMessage] = useState(false);
   const [fadeAnim] = useState(() => new Animated.Value(0));
@@ -107,12 +184,20 @@ export default function Index() {
 
   const filteredProducts = productosData.filter((product) => {
     const query = searchText.toLowerCase();
-    return (
+    const matchesSearch =
       product.nombre.toLowerCase().includes(query) ||
       product.descripcion.toLowerCase().includes(query) ||
-      product.marca.toLowerCase().includes(query)
+      product.marca.toLowerCase().includes(query);
+
+    return (
+      matchesSearch &&
+      matchesProductType(product as Product, selectedType) &&
+      matchesProductSize(product as Product, selectedSize)
     );
   });
+
+  const hasActiveFilters =
+    searchText.trim().length > 0 || selectedType !== 'Todos' || selectedSize !== null;
 
   const totalPages = Math.max(1, Math.ceil(filteredProducts.length / ITEMS_PER_PAGE));
   const activePage = Math.min(currentPage, totalPages);
@@ -129,10 +214,38 @@ export default function Index() {
     }
   };
 
-  const handleSearchChange = (text: string) => {
-    setSearchText(text);
+  const resetScrollAndPage = () => {
     setCurrentPage(1);
     flatListRef.current?.scrollToOffset({ offset: 0, animated: false });
+  };
+
+  const handleSearchChange = (text: string) => {
+    setSearchText(text);
+    resetScrollAndPage();
+  };
+
+  const handleSelectType = (type: string) => {
+    const nextType = selectedType === type && type !== 'Todos' ? 'Todos' : type;
+    setSelectedType(nextType);
+    const nextVisibleSizes = getVisibleSizeFilters(nextType);
+    if (selectedSize && !nextVisibleSizes.includes(selectedSize)) {
+      setSelectedSize(null);
+    }
+    resetScrollAndPage();
+  };
+
+  const visibleSizeFilters = getVisibleSizeFilters(selectedType);
+
+  const handleSelectSize = (size: string | null) => {
+    setSelectedSize((prev) => (prev === size ? null : size));
+    resetScrollAndPage();
+  };
+
+  const handleClearFilters = () => {
+    setSearchText('');
+    setSelectedType('Todos');
+    setSelectedSize(null);
+    resetScrollAndPage();
   };
 
   return (
@@ -174,6 +287,61 @@ export default function Index() {
         )}
       </View>
 
+      <View style={styles.filtersSection}>
+        <ScrollView
+          horizontal
+          showsHorizontalScrollIndicator={false}
+          contentContainerStyle={styles.filterScrollContent}
+        >
+          <Text style={styles.filterGroupLabel}>Tipo:</Text>
+          {TYPE_FILTERS.map((type) => (
+            <FilterChip
+              key={type}
+              label={type}
+              active={selectedType === type}
+              onPress={() => handleSelectType(type)}
+            />
+          ))}
+        </ScrollView>
+
+        <View style={styles.sizeFilterRow}>
+          <ScrollView
+            horizontal
+            showsHorizontalScrollIndicator={false}
+            style={styles.sizeFilterScroll}
+            contentContainerStyle={styles.filterScrollContent}
+          >
+            <Text style={styles.filterGroupLabel}>Talla:</Text>
+            <FilterChip
+              label="Todas"
+              active={selectedSize === null}
+              onPress={() => handleSelectSize(null)}
+              compact
+            />
+            {visibleSizeFilters.map((size) => (
+              <FilterChip
+                key={size}
+                label={size}
+                active={selectedSize === size}
+                onPress={() => handleSelectSize(size)}
+                compact
+              />
+            ))}
+          </ScrollView>
+
+          {hasActiveFilters && (
+            <TouchableOpacity
+              style={styles.clearFiltersBtn}
+              onPress={handleClearFilters}
+              activeOpacity={0.7}
+            >
+              <Ionicons name="refresh-outline" size={13} color="#ef4444" />
+              <Text style={styles.clearFiltersText}>Limpiar</Text>
+            </TouchableOpacity>
+          )}
+        </View>
+      </View>
+
       <View style={styles.sectionHeader}>
         <Text style={styles.sectionTitle}>Colección Collaborations</Text>
         {filteredProducts.length > 0 && (
@@ -205,7 +373,18 @@ export default function Index() {
           <View style={styles.emptyContainer}>
             <Ionicons name="search-outline" size={40} color="#444" style={{ marginBottom: 10 }} />
             <Text style={styles.emptyTitle}>Sin resultados</Text>
-            <Text style={styles.emptySubtitle}>No hemos encontrado prendas que coincidan con la búsqueda</Text>
+            <Text style={styles.emptySubtitle}>
+              No hemos encontrado prendas que coincidan con los filtros seleccionados
+            </Text>
+            {hasActiveFilters && (
+              <TouchableOpacity
+                style={styles.emptyResetBtn}
+                onPress={handleClearFilters}
+                activeOpacity={0.8}
+              >
+                <Text style={styles.emptyResetText}>Limpiar filtros</Text>
+              </TouchableOpacity>
+            )}
           </View>
         }
       />
@@ -301,6 +480,92 @@ const styles = StyleSheet.create({
     fontSize: 13,
     fontFamily: 'Montserrat_400Regular',
   },
+  filtersSection: {
+    marginTop: 10,
+    gap: 8,
+  },
+  filterScrollContent: {
+    paddingHorizontal: 12,
+    alignItems: 'center',
+    gap: 6,
+  },
+  sizeFilterRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingRight: 12,
+  },
+  sizeFilterScroll: {
+    flex: 1,
+  },
+  filterGroupLabel: {
+    fontSize: 11,
+    fontFamily: 'Montserrat_600SemiBold',
+    color: '#888',
+    marginRight: 2,
+    textTransform: 'uppercase',
+    letterSpacing: 0.5,
+  },
+  filterChip: {
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+    borderRadius: 16,
+    backgroundColor: '#1b1b1b',
+    borderWidth: 1,
+    borderColor: '#303030',
+    ...(Platform.OS === 'web'
+      ? ({
+          cursor: 'pointer',
+          transition: 'background-color 0.18s ease, border-color 0.18s ease, transform 0.18s ease',
+        } as any)
+      : {}),
+  },
+  filterChipCompact: {
+    paddingHorizontal: 11,
+    paddingVertical: 5,
+  },
+  filterChipHovered: {
+    borderColor: 'rgba(235, 45, 45, 0.65)',
+    backgroundColor: '#221212',
+  },
+  filterChipActive: {
+    backgroundColor: '#fff',
+    borderColor: '#fff',
+  },
+  filterChipPressed: {
+    transform: [{ scale: 0.96 }],
+  },
+  filterChipText: {
+    fontSize: 12,
+    fontFamily: 'Montserrat_500Medium',
+    color: '#ccc',
+  },
+  filterChipTextActive: {
+    color: '#000',
+    fontFamily: 'Montserrat_700Bold',
+  },
+  clearFiltersBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+    paddingHorizontal: 8,
+    paddingVertical: 5,
+    borderRadius: 12,
+    backgroundColor: 'rgba(239, 68, 68, 0.12)',
+    borderWidth: 1,
+    borderColor: 'rgba(239, 68, 68, 0.35)',
+    marginLeft: 6,
+    ...(Platform.OS === 'web'
+      ? ({
+          cursor: 'pointer',
+        } as any)
+      : {}),
+  },
+  clearFiltersText: {
+    fontSize: 11,
+    fontFamily: 'Montserrat_600SemiBold',
+    color: '#ef4444',
+  },
   sectionHeader: {
     flexDirection: 'row',
     justifyContent: 'space-between',
@@ -344,6 +609,18 @@ const styles = StyleSheet.create({
     color: '#777',
     fontFamily: 'Montserrat_400Regular',
     textAlign: 'center',
+  },
+  emptyResetBtn: {
+    marginTop: 14,
+    paddingHorizontal: 16,
+    paddingVertical: 8,
+    borderRadius: 18,
+    backgroundColor: '#fff',
+  },
+  emptyResetText: {
+    fontSize: 12,
+    color: '#000',
+    fontFamily: 'Montserrat_700Bold',
   },
   paginationBar: {
     flexDirection: 'row',

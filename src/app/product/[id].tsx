@@ -578,11 +578,13 @@ const styles = StyleSheet.create({
   },
   sizesRow: {
     flexDirection: 'row',
+    flexWrap: 'wrap',
     gap: 10,
     marginBottom: 24,
   },
   sizeOption: {
     flex: 1,
+    minWidth: '21%',
     height: 50,
     backgroundColor: '#1a1a1a',
     borderRadius: 6,
