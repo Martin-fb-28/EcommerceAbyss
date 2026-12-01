@@ -40,6 +40,14 @@ export default function CartScreen() {
     }
   };
 
+  const handleDecreaseQuantity = (productId: string, currentQuantity: number) => {
+    if (currentQuantity <= 1) {
+      setProductToDelete(productId);
+      return;
+    }
+    updateQuantity(productId, -1);
+  };
+
   return (
     <SafeAreaView style={styles.container}>
       <StatusBar barStyle="light-content" />
@@ -135,7 +143,7 @@ export default function CartScreen() {
                     <View style={styles.quantityContainer}>
                       <TouchableOpacity
                         style={styles.qtyButton}
-                        onPress={() => updateQuantity(item.product.id, -1)}
+                        onPress={() => handleDecreaseQuantity(item.product.id, item.quantity)}
                         activeOpacity={0.7}
                       >
                         <Ionicons name="remove" size={16} color="#fff" />
