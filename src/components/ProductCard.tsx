@@ -2,6 +2,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import { StyleSheet, Text, View, Image, TouchableOpacity, Pressable, Platform } from 'react-native';
 
 import Ionicons from '@expo/vector-icons/Ionicons';
+import { useWishlist } from '../context/WishlistContext';
 
 export interface Product {
   id: string;
@@ -25,6 +26,8 @@ interface ProductCardProps {
 }
 
 export default function ProductCard({ product, imageSource, onAddToCart, onPress }: ProductCardProps) {
+  const { isInWishlist, toggleWishlist } = useWishlist();
+  const isFavorite = isInWishlist(product.id);
   const [isHovered, setIsHovered] = useState(false);
   const [isPressed, setIsPressed] = useState(false);
   const [isAdded, setIsAdded] = useState(false);
@@ -105,6 +108,22 @@ export default function ProductCard({ product, imageSource, onAddToCart, onPress
                   resizeMode={isContain ? 'contain' : 'cover'}
                 />
               </View>
+              <TouchableOpacity
+                style={styles.wishlistIconBtn}
+                onPress={(e) => {
+                  e?.stopPropagation?.();
+                  toggleWishlist(product);
+                }}
+                activeOpacity={0.75}
+                hitSlop={{ top: 6, bottom: 6, left: 6, right: 6 }}
+                accessibilityLabel={isFavorite ? 'Quitar de deseados' : 'Añadir a deseados'}
+              >
+                <Ionicons
+                  name={isFavorite ? 'heart' : 'heart-outline'}
+                  size={16}
+                  color={isFavorite ? '#ef4444' : '#fff'}
+                />
+              </TouchableOpacity>
             </View>
             
             <View style={styles.infoContainer}>
@@ -196,6 +215,20 @@ const styles = StyleSheet.create({
   },
   imageContainerHovered: {
     backgroundColor: '#1b0d0d',
+  },
+  wishlistIconBtn: {
+    position: 'absolute',
+    top: 8,
+    right: 8,
+    width: 28,
+    height: 28,
+    borderRadius: 14,
+    backgroundColor: 'rgba(0, 0, 0, 0.65)',
+    borderWidth: 1,
+    borderColor: 'rgba(255, 255, 255, 0.15)',
+    alignItems: 'center',
+    justifyContent: 'center',
+    zIndex: 5,
   },
   imageWrapper: {
     height: '100%',

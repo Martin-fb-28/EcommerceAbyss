@@ -10,6 +10,7 @@ import {
 } from '@expo-google-fonts/montserrat';
 import { ActivityIndicator, View } from 'react-native';
 import { CartProvider } from '../context/CartContext';
+import { WishlistProvider } from '../context/WishlistContext';
 
 export default function RootLayout() {
   const [fontsLoaded] = useFonts({
@@ -31,11 +32,13 @@ export default function RootLayout() {
 
   return (
     <CartProvider>
-      <Stack
-        screenOptions={{
-          headerShown: false,
-        }}
-      />
+      <WishlistProvider>
+        <Stack
+          screenOptions={{
+            headerShown: false,
+          }}
+        />
+      </WishlistProvider>
     </CartProvider>
   );
 }

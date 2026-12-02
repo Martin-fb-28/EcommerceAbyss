@@ -21,6 +21,7 @@ import productosData from '../data/productos.json';
 import { localImages } from '../data/imageMap';
 import ProductCard, { Product } from '../components/ProductCard';
 import { useCart } from '../context/CartContext';
+import { useWishlist } from '../context/WishlistContext';
 
 const ITEMS_PER_PAGE = 4;
 const TYPE_FILTERS = [
@@ -142,6 +143,7 @@ function PaginationArrowButton({
 export default function Index() {
   const router = useRouter();
   const { addToCart, totalCount } = useCart();
+  const { wishlistCount } = useWishlist();
   const [searchText, setSearchText] = useState('');
   const [selectedType, setSelectedType] = useState<string>('Todos');
   const [selectedSize, setSelectedSize] = useState<string | null>(null);
@@ -259,16 +261,34 @@ export default function Index() {
           resizeMode="contain"
           accessibilityLabel="ABYSS"
         />
-        <TouchableOpacity
-          style={styles.cartButton}
-          onPress={() => router.push('/cart')}
-          activeOpacity={0.8}
-        >
-          <Ionicons name="cart-outline" size={20} color="#000" />
-          <View style={styles.cartBadge}>
-            <Text style={styles.cartText}>{totalCount}</Text>
-          </View>
-        </TouchableOpacity>
+        <View style={styles.headerActions}>
+          <TouchableOpacity
+            style={styles.wishlistButton}
+            onPress={() => router.push('/wishlist' as any)}
+            activeOpacity={0.8}
+            accessibilityLabel="Lista de deseados"
+          >
+            <Ionicons
+              name={wishlistCount > 0 ? 'heart' : 'heart-outline'}
+              size={18}
+              color={wishlistCount > 0 ? '#ef4444' : '#fff'}
+            />
+            <View style={styles.wishlistBadge}>
+              <Text style={styles.wishlistBadgeText}>{wishlistCount}</Text>
+            </View>
+          </TouchableOpacity>
+
+          <TouchableOpacity
+            style={styles.cartButton}
+            onPress={() => router.push('/cart')}
+            activeOpacity={0.8}
+          >
+            <Ionicons name="cart-outline" size={20} color="#000" />
+            <View style={styles.cartBadge}>
+              <Text style={styles.cartText}>{totalCount}</Text>
+            </View>
+          </TouchableOpacity>
+        </View>
       </View>
 
       <View style={styles.searchContainer}>
@@ -442,6 +462,36 @@ const styles = StyleSheet.create({
   brandLogo: {
     width: 95,
     height: 52,
+  },
+  headerActions: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+  },
+  wishlistButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: '#1a1a1a',
+    borderWidth: 1,
+    borderColor: '#333',
+    paddingHorizontal: 10,
+    paddingVertical: 6,
+    borderRadius: 20,
+    gap: 6,
+  },
+  wishlistBadge: {
+    backgroundColor: '#2a2a2a',
+    minWidth: 20,
+    height: 20,
+    borderRadius: 10,
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingHorizontal: 5,
+  },
+  wishlistBadgeText: {
+    fontFamily: 'Montserrat_700Bold',
+    color: '#fff',
+    fontSize: 12,
   },
   cartButton: {
     flexDirection: 'row',
