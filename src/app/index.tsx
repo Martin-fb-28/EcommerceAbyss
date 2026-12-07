@@ -4,7 +4,6 @@ import {
   Text,
   View,
   FlatList,
-  SafeAreaView,
   StatusBar,
   TextInput,
   TouchableOpacity,
@@ -15,6 +14,7 @@ import {
   ScrollView,
 } from 'react-native';
 import { useRouter } from 'expo-router';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import Ionicons from '@expo/vector-icons/Ionicons';
 
 import productosData from '../data/productos.json';

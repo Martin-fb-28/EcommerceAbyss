@@ -4,13 +4,13 @@ import {
   Text,
   View,
   FlatList,
-  SafeAreaView,
   StatusBar,
   TouchableOpacity,
   Image,
   Modal,
 } from 'react-native';
 import { useRouter } from 'expo-router';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useWishlist } from '../context/WishlistContext';
 import { useCart } from '../context/CartContext';
