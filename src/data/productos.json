@@ -8,7 +8,8 @@
         "descripcion": "Hoodie Sp5der confeccionada en algodón en tono marrón, boxfit, bolsillo canguro y acabados elásticos, edición YoungStonerLife.",
         "imageKey": "brownsp5der.png",
         "images": [
-            "brownsp5der.png"
+            "brownsp5der.png",
+            "brownsp5derback.webp"
         ],
         "tallasAgotadas": ["S", "XL"]
     },
@@ -21,7 +22,8 @@
         "descripcion": "Hoodie NoLuckyLuv confeccionada en algodón, acid wash style, oversized fit, bolsillo canguro y acabados elásticos.",
         "imageKey": "noluckyluvZuk.jpg",
         "images": [
-            "noluckyluvZuk.jpg"
+            "noluckyluvZuk.jpg",
+            "noluckyluvback.png"
         ]
     },
     {
@@ -33,7 +35,8 @@
         "descripcion": "Pantalón de chándal NoLuckyLuv confeccionado en algodón gris relaxed fit, con cintura elástica, bolsillos laterales y bajo sin ajustar.",
         "imageKey": "chandalNoLuckyLuvQuan.jpg",
         "images": [
-            "chandalNoLuckyLuvQuan.jpg"
+            "chandalNoLuckyLuvQuan.jpg",
+            "noluckyluvbackpants.png"
         ],
         "tallasAgotadas": ["M"]
     },
@@ -46,7 +49,8 @@
         "descripcion": "Zip Luxe Vetements Hoodie con capucha y cremallera confeccionada en algodón, oversized fit, con acabado washed, bolsillo canguro.",
         "imageKey": "vetementsbluehoodie.jpg",
         "images": [
-            "vetementsbluehoodie.jpg"
+            "vetementsbluehoodie.jpg",
+            "antagonisthoodieback.png"
         ],
         "tallasAgotadas": ["S"]
     },
@@ -59,7 +63,8 @@
         "descripcion": "Camiseta Regular fit Maison Margiela confeccionada en algodón con cuello redondo y detalles de acabado distressed.",
         "imageKey": "margielaDistressed.jpg",
         "images": [
-            "margielaDistressed.jpg"
+            "margielaDistressed.jpg",
+            "maisonmargielashirtback.png"
         ]
     },
     {
@@ -72,10 +77,10 @@
         "imageKey": "margielashoeside.png",
         "images": [
             "margielashoeside.png",
+            "maisonmargielashoesfront.png",
             "lateralMargielaSneaker.jpg"
         ],
         "imageResizeMode": "contain",
-        "imageBg": "transparent",
         "tallas": ["39", "40", "41", "42", "43", "44", "45"],
         "tallasAgotadas": ["40", "44"]
     },
@@ -89,6 +94,8 @@
         "imageKey": "lateralReverseMocka.jpg",
         "images": [
             "lateralReverseMocka.jpg",
+            "travisdunkfront.png",
+            "travisdunkback.png",
             "reversemocka.jpg"
         ],
         "tallas": ["39", "40", "41", "42", "43", "44", "45"],
@@ -103,7 +110,8 @@
         "descripcion": "Basic Tee baggy fit manga corta Cactus Jack confeccionada en algodón con cuello redondo.",
         "imageKey": "cactusjackshirt.png",
         "images": [
-            "cactusjackshirt.png"
+            "cactusjackshirt.png",
+            "travisshirtback.png"
         ],
         "tallasAgotadas": ["L"]
     },
@@ -116,7 +124,10 @@
         "descripcion": "Air Jordan 1 High en colaboración con Travis Scott, confeccionadas en piel y ante en tonos verde militar, blanco y negro, con el característico Swoosh invertido en el lateral y suela de goma, edición limitada.",
         "imageKey": "travishighside.png",
         "images": [
-            "travishighside.png"
+            "travishighside.png",
+            "travishighfront.png",
+            "cactushighback.png",
+            "jordan1CJgreen.jpg"
         ],
         "imageResizeMode": "contain",
         "tallas": ["39", "40", "41", "42", "43", "44", "45"],
@@ -132,7 +143,9 @@
         "imageKey": "runningShortsHuncho.jpg.webp",
         "images": [
             "runningShortsHuncho.jpg.webp",
-            "runningShortsHunchov2.jpg.webp"
+            "travistechshortsback.png",
+            "runningShortsHunchov2.jpg.webp",
+            "orangetravisshortback.png"
         ],
         "imageResizeMode": "contain",
         "tallasAgotadas": ["S", "XL"]
@@ -146,7 +159,8 @@
         "descripcion": "Abrigo largo Rick Owens confeccionado en piel con cuello de solapa, arnés pectoral ajustable con hebilla metálica y bolsillos con cremallera en los antebrazos edición 'SS14 Vicious'.",
         "imageKey": "rickOwenscoat.jpg",
         "images": [
-            "rickOwenscoat.jpg"
+            "rickOwenscoat.jpg",
+            "leatherowensback.png"
         ]
     },
     {
@@ -159,7 +173,8 @@
         "imageKey": "rickOwensbootslateral.jpg",
         "images": [
             "rickOwensbootslateral.jpg",
-            "rickOwensbootsfront.jpg"
+            "rickOwensbootsfront.jpg",
+            "owensbootsback.png"
         ],
         "tallas": ["39", "40", "41", "42", "43", "44", "45"]
     },
@@ -172,7 +187,8 @@
         "descripcion": "Camisa de manga corta de la firma GOLF WANG confeccionada en algodón con cuello de solapa abierto (camp collar) edición Valentine's Day.",
         "imageKey": "golfWangShirt.png",
         "images": [
-            "golfWangShirt.png"
+            "golfWangShirt.png",
+            "golfshirtback.png"
         ],
         "tallasAgotadas": ["M"]
     },
@@ -185,7 +201,8 @@
         "descripcion": "Pantalón de chándal de poliéster de la firma Vivet en color negro, diseñado con corte recto, cintura elástica, un panel curvo morado en la parte superior y el logotipo de la marca bordado a juego en la pierna izquierda.",
         "imageKey": "trackVivet.webp",
         "images": [
-            "trackVivet.webp"
+            "trackVivet.webp",
+            "vivettracksuitback.png"
         ]
     },
     {

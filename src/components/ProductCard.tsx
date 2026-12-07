@@ -79,7 +79,6 @@ export default function ProductCard({ product, imageSource, onAddToCart, onPress
   };
 
   const isContain = product.imageResizeMode === 'contain' || product.id === '10';
-  const isTransparentBg = product.imageBg === 'transparent';
 
   return (
     <Pressable
@@ -103,16 +102,10 @@ export default function ProductCard({ product, imageSource, onAddToCart, onPress
         return (
           <>
             <View style={[styles.imageContainer, isHighlighted && styles.imageContainerHovered]}>
-              <View
-                style={[
-                  styles.imageWrapper,
-                  isContain && styles.imageWrapperContain,
-                  isTransparentBg && styles.imageWrapperTransparent,
-                ]}
-              >
+              <View style={styles.imageWrapper}>
                 <Image
                   source={imageSource}
-                  style={[styles.image, isContain && styles.imageContain]}
+                  style={styles.image}
                   resizeMode={isContain ? 'contain' : 'cover'}
                 />
               </View>
@@ -247,21 +240,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  imageWrapperContain: {
-    backgroundColor: '#ffffff',
-    padding: 6,
-  },
-  imageWrapperTransparent: {
-    backgroundColor: 'transparent',
-    width: '100%',
-    aspectRatio: undefined,
-    padding: 4,
-  },
   image: {
-    width: '100%',
-    height: '100%',
-  },
-  imageContain: {
     width: '100%',
     height: '100%',
   },

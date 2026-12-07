@@ -199,23 +199,10 @@ export default function ProductDetailScreen() {
           />
 
           {/* Imagen central de la prenda */}
-          <View
-            style={[
-              styles.imageWrapper,
-              ((product as any).imageResizeMode === 'contain' || product.id === '10') &&
-                styles.imageWrapperContain,
-              (product as any).imageBg === 'transparent' &&
-                images[currentImageIndex] === product.imageKey &&
-                styles.imageWrapperTransparent,
-            ]}
-          >
+          <View style={styles.imageWrapper}>
             <Image
               source={currentImageSource}
-              style={[
-                styles.productImage,
-                ((product as any).imageResizeMode === 'contain' || product.id === '10') &&
-                  styles.imageContain,
-              ]}
+              style={styles.productImage}
               resizeMode={
                 ((product as any).imageResizeMode === 'contain' || product.id === '10')
                   ? 'contain'
@@ -451,22 +438,7 @@ const styles = StyleSheet.create({
     shadowRadius: 8,
     elevation: 4,
   },
-  imageWrapperContain: {
-    backgroundColor: '#ffffff',
-    padding: 12,
-  },
-  imageWrapperTransparent: {
-    backgroundColor: 'transparent',
-    width: '85%',
-    aspectRatio: undefined,
-    shadowOpacity: 0,
-    elevation: 0,
-  },
   productImage: {
-    width: '100%',
-    height: '100%',
-  },
-  imageContain: {
     width: '100%',
     height: '100%',
   },

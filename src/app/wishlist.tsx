@@ -8,6 +8,7 @@ import {
   StatusBar,
   TouchableOpacity,
   Image,
+  Modal,
 } from 'react-native';
 import { useRouter } from 'expo-router';
 import Ionicons from '@expo/vector-icons/Ionicons';
@@ -21,6 +22,8 @@ export default function WishlistScreen() {
   const { wishlist, removeFromWishlist, clearWishlist } = useWishlist();
   const { addToCart, totalCount } = useCart();
   const [addedId, setAddedId] = useState<string | null>(null);
+  const [showClearModal, setShowClearModal] = useState(false);
+  const [productToDelete, setProductToDelete] = useState<string | null>(null);
 
   const handleMoveToCart = (product: Product) => {
     addToCart(product);
@@ -28,6 +31,18 @@ export default function WishlistScreen() {
     setTimeout(() => {
       setAddedId((prev) => (prev === product.id ? null : prev));
     }, 1500);
+  };
+
+  const handleClearConfirm = () => {
+    if (wishlist.length === 0) return;
+    setShowClearModal(true);
+  };
+
+  const confirmDeleteProduct = () => {
+    if (productToDelete) {
+      removeFromWishlist(productToDelete);
+      setProductToDelete(null);
+    }
   };
 
   return (
@@ -47,7 +62,7 @@ export default function WishlistScreen() {
 
         <View style={styles.headerRight}>
           {wishlist.length > 0 && (
-            <TouchableOpacity onPress={clearWishlist} style={styles.clearBtn}>
+            <TouchableOpacity onPress={handleClearConfirm} style={styles.clearBtn}>
               <Ionicons name="trash-outline" size={20} color="#ff5252" />
             </TouchableOpacity>
           )}
@@ -96,10 +111,7 @@ export default function WishlistScreen() {
                   {imageSrc && (
                     <Image
                       source={imageSrc}
-                      style={[
-                        styles.itemImage,
-                        item.imageBg === 'transparent' && { backgroundColor: 'transparent' },
-                      ]}
+                      style={styles.itemImage}
                       resizeMode={item.imageResizeMode === 'contain' ? 'contain' : 'cover'}
                     />
                   )}
@@ -109,7 +121,7 @@ export default function WishlistScreen() {
                   <View style={styles.itemHeaderRow}>
                     <Text style={styles.itemBrand}>{item.marca.toUpperCase()}</Text>
                     <TouchableOpacity
-                      onPress={() => removeFromWishlist(item.id)}
+                      onPress={() => setProductToDelete(item.id)}
                       hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
                       accessibilityLabel="Quitar de deseados"
                     >
@@ -151,7 +163,7 @@ export default function WishlistScreen() {
 
                     <TouchableOpacity
                       style={styles.removeBtn}
-                      onPress={() => removeFromWishlist(item.id)}
+                      onPress={() => setProductToDelete(item.id)}
                       activeOpacity={0.7}
                     >
                       <Ionicons name="trash-outline" size={16} color="#ff5252" />
@@ -163,6 +175,77 @@ export default function WishlistScreen() {
           }}
         />
       )}
+
+      {/* Modal: vaciar lista de deseados */}
+      <Modal
+        transparent
+        animationType="fade"
+        visible={showClearModal}
+        onRequestClose={() => setShowClearModal(false)}
+      >
+        <View style={styles.modalOverlay}>
+          <View style={styles.modalBox}>
+            <Ionicons name="trash-outline" size={36} color="#ff5252" style={{ marginBottom: 12 }} />
+            <Text style={styles.modalTitle}>Vaciar lista de deseados</Text>
+            <Text style={styles.modalMessage}>
+              ¿Estás seguro de que quieres eliminar todos los productos de tu lista de deseados?
+            </Text>
+            <View style={styles.modalButtons}>
+              <TouchableOpacity
+                style={styles.modalCancelBtn}
+                onPress={() => setShowClearModal(false)}
+                activeOpacity={0.8}
+              >
+                <Text style={styles.modalCancelText}>Cancelar</Text>
+              </TouchableOpacity>
+              <TouchableOpacity
+                style={styles.modalConfirmBtn}
+                onPress={() => {
+                  clearWishlist();
+                  setShowClearModal(false);
+                }}
+                activeOpacity={0.8}
+              >
+                <Text style={styles.modalConfirmText}>Vaciar</Text>
+              </TouchableOpacity>
+            </View>
+          </View>
+        </View>
+      </Modal>
+
+      {/* Modal: eliminar producto de deseados */}
+      <Modal
+        transparent
+        animationType="fade"
+        visible={productToDelete !== null}
+        onRequestClose={() => setProductToDelete(null)}
+      >
+        <View style={styles.modalOverlay}>
+          <View style={styles.modalBox}>
+            <Ionicons name="heart-dislike-outline" size={36} color="#ff5252" style={{ marginBottom: 12 }} />
+            <Text style={styles.modalTitle}>Eliminar de deseados</Text>
+            <Text style={styles.modalMessage}>
+              ¿Estás seguro de que quieres eliminar este producto de tu lista de deseados?
+            </Text>
+            <View style={styles.modalButtons}>
+              <TouchableOpacity
+                style={styles.modalCancelBtn}
+                onPress={() => setProductToDelete(null)}
+                activeOpacity={0.8}
+              >
+                <Text style={styles.modalCancelText}>Cancelar</Text>
+              </TouchableOpacity>
+              <TouchableOpacity
+                style={styles.modalConfirmBtn}
+                onPress={confirmDeleteProduct}
+                activeOpacity={0.8}
+              >
+                <Text style={styles.modalConfirmText}>Eliminar</Text>
+              </TouchableOpacity>
+            </View>
+          </View>
+        </View>
+      </Modal>
     </SafeAreaView>
   );
 }
@@ -330,5 +413,69 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgba(255, 82, 82, 0.1)',
     borderWidth: 1,
     borderColor: 'rgba(255, 82, 82, 0.25)',
+  },
+  modalOverlay: {
+    flex: 1,
+    backgroundColor: 'rgba(0,0,0,0.75)',
+    justifyContent: 'center',
+    alignItems: 'center',
+    paddingHorizontal: 30,
+  },
+  modalBox: {
+    backgroundColor: '#1a1a1a',
+    borderRadius: 12,
+    padding: 24,
+    width: '100%',
+    alignItems: 'center',
+    borderWidth: 1,
+    borderColor: '#2e2e2e',
+  },
+  modalTitle: {
+    fontFamily: 'Montserrat_700Bold',
+    color: '#fff',
+    fontSize: 17,
+    marginBottom: 8,
+    textAlign: 'center',
+  },
+  modalMessage: {
+    fontFamily: 'Montserrat_400Regular',
+    color: '#aaa',
+    fontSize: 13,
+    textAlign: 'center',
+    lineHeight: 19,
+    marginBottom: 24,
+  },
+  modalButtons: {
+    flexDirection: 'row',
+    gap: 10,
+    width: '100%',
+  },
+  modalCancelBtn: {
+    flex: 1,
+    paddingVertical: 12,
+    borderRadius: 6,
+    alignItems: 'center',
+    backgroundColor: '#2b2b2b',
+    borderWidth: 1,
+    borderColor: '#3a3a3a',
+  },
+  modalCancelText: {
+    fontFamily: 'Montserrat_600SemiBold',
+    color: '#ccc',
+    fontSize: 13,
+  },
+  modalConfirmBtn: {
+    flex: 1,
+    paddingVertical: 12,
+    borderRadius: 6,
+    alignItems: 'center',
+    backgroundColor: '#3a1010',
+    borderWidth: 1,
+    borderColor: '#6b1f1f',
+  },
+  modalConfirmText: {
+    fontFamily: 'Montserrat_700Bold',
+    color: '#ff5252',
+    fontSize: 13,
   },
 });
