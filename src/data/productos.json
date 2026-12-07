@@ -69,11 +69,13 @@
         "categoria": "Zapatos/Sneakers",
         "precio": 400,
         "descripcion": "Basic sneakers Maison Margiela confeccionadas en piel y ante con suela de goma, caracterizadas por sus costuras deshilachadas de hilo y el emblemático lema numérico en la lengüeta.",
-        "imageKey": "margielaSneakers.jpg",
+        "imageKey": "margielashoeside.png",
         "images": [
-            "margielaSneakers.jpg",
+            "margielashoeside.png",
             "lateralMargielaSneaker.jpg"
         ],
+        "imageResizeMode": "contain",
+        "imageBg": "transparent",
         "tallas": ["39", "40", "41", "42", "43", "44", "45"],
         "tallasAgotadas": ["40", "44"]
     },
@@ -112,10 +114,11 @@
         "categoria": "Zapatos/Sneakers",
         "precio": 170,
         "descripcion": "Air Jordan 1 High en colaboración con Travis Scott, confeccionadas en piel y ante en tonos verde militar, blanco y negro, con el característico Swoosh invertido en el lateral y suela de goma, edición limitada.",
-        "imageKey": "jordan1CJgreen.jpg",
+        "imageKey": "travishighside.png",
         "images": [
-            "jordan1CJgreen.jpg"
+            "travishighside.png"
         ],
+        "imageResizeMode": "contain",
         "tallas": ["39", "40", "41", "42", "43", "44", "45"],
         "tallasAgotadas": ["41", "45"]
     },
@@ -153,10 +156,10 @@
         "categoria": "Zapatos/Sneakers",
         "precio": 300,
         "descripcion": "Bota de caña alta Rick Owens confeccionada en piel con puntera reforzada de goma en contraste y shark-tooth sole.",
-        "imageKey": "rickOwensbootsfront.jpg",
+        "imageKey": "rickOwensbootslateral.jpg",
         "images": [
-            "rickOwensbootsfront.jpg",
-            "rickOwensbootslateral.jpg"
+            "rickOwensbootslateral.jpg",
+            "rickOwensbootsfront.jpg"
         ],
         "tallas": ["39", "40", "41", "42", "43", "44", "45"]
     },

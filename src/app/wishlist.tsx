@@ -96,7 +96,10 @@ export default function WishlistScreen() {
                   {imageSrc && (
                     <Image
                       source={imageSrc}
-                      style={styles.itemImage}
+                      style={[
+                        styles.itemImage,
+                        item.imageBg === 'transparent' && { backgroundColor: 'transparent' },
+                      ]}
                       resizeMode={item.imageResizeMode === 'contain' ? 'contain' : 'cover'}
                     />
                   )}

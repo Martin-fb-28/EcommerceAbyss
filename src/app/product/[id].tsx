@@ -5,6 +5,7 @@ import {
   View,
   Image,
   TouchableOpacity,
+  Pressable,
   ScrollView,
   SafeAreaView,
   StatusBar,
@@ -16,6 +17,48 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import productosData from '../../data/productos.json';
 import { localImages } from '../../data/imageMap';
 import { useCart } from '../../context/CartContext';
+
+interface CarouselArrowButtonProps {
+  direction: 'left' | 'right';
+  disabled: boolean;
+  onPress: () => void;
+  accessibilityLabel: string;
+}
+
+function CarouselArrowButton({
+  direction,
+  disabled,
+  onPress,
+  accessibilityLabel,
+}: CarouselArrowButtonProps) {
+  const [isHovered, setIsHovered] = useState(false);
+  const [isPressed, setIsPressed] = useState(false);
+
+  return (
+    <Pressable
+      disabled={disabled}
+      onPress={onPress}
+      onHoverIn={() => !disabled && setIsHovered(true)}
+      onHoverOut={() => setIsHovered(false)}
+      onPressIn={() => !disabled && setIsPressed(true)}
+      onPressOut={() => setIsPressed(false)}
+      style={({ pressed }) => [
+        styles.arrowButton,
+        direction === 'left' ? styles.leftArrow : styles.rightArrow,
+        disabled && styles.arrowDisabled,
+        !disabled && isHovered && styles.arrowButtonHovered,
+        !disabled && (isPressed || pressed) && styles.arrowButtonPressed,
+      ]}
+      accessibilityLabel={accessibilityLabel}
+    >
+      <Ionicons
+        name={direction === 'left' ? 'chevron-back' : 'chevron-forward'}
+        size={24}
+        color={disabled ? 'rgba(255,255,255,0.25)' : '#fff'}
+      />
+    </Pressable>
+  );
+}
 
 export default function ProductDetailScreen() {
   const router = useRouter();
@@ -148,23 +191,12 @@ export default function ProductDetailScreen() {
           onTouchEnd={handleTouchEnd}
         >
           {/* Flecha Izquierda */}
-          <TouchableOpacity
-            style={[
-              styles.arrowButton,
-              styles.leftArrow,
-              !hasMultipleImages && styles.arrowDisabled,
-            ]}
-            onPress={handlePrevImage}
+          <CarouselArrowButton
+            direction="left"
             disabled={!hasMultipleImages}
-            activeOpacity={0.7}
+            onPress={handlePrevImage}
             accessibilityLabel="Foto anterior"
-          >
-            <Ionicons
-              name="chevron-back"
-              size={24}
-              color={hasMultipleImages ? '#fff' : 'rgba(255,255,255,0.25)'}
-            />
-          </TouchableOpacity>
+          />
 
           {/* Imagen central de la prenda */}
           <View
@@ -172,6 +204,9 @@ export default function ProductDetailScreen() {
               styles.imageWrapper,
               ((product as any).imageResizeMode === 'contain' || product.id === '10') &&
                 styles.imageWrapperContain,
+              (product as any).imageBg === 'transparent' &&
+                images[currentImageIndex] === product.imageKey &&
+                styles.imageWrapperTransparent,
             ]}
           >
             <Image
@@ -190,23 +225,12 @@ export default function ProductDetailScreen() {
           </View>
 
           {/* Flecha Derecha */}
-          <TouchableOpacity
-            style={[
-              styles.arrowButton,
-              styles.rightArrow,
-              !hasMultipleImages && styles.arrowDisabled,
-            ]}
-            onPress={handleNextImage}
+          <CarouselArrowButton
+            direction="right"
             disabled={!hasMultipleImages}
-            activeOpacity={0.7}
+            onPress={handleNextImage}
             accessibilityLabel="Foto siguiente"
-          >
-            <Ionicons
-              name="chevron-forward"
-              size={24}
-              color={hasMultipleImages ? '#fff' : 'rgba(255,255,255,0.25)'}
-            />
-          </TouchableOpacity>
+          />
 
           {/* Indicador de fotos (1 / 2) */}
           {hasMultipleImages && (
@@ -431,6 +455,13 @@ const styles = StyleSheet.create({
     backgroundColor: '#ffffff',
     padding: 12,
   },
+  imageWrapperTransparent: {
+    backgroundColor: 'transparent',
+    width: '85%',
+    aspectRatio: undefined,
+    shadowOpacity: 0,
+    elevation: 0,
+  },
   productImage: {
     width: '100%',
     height: '100%',
@@ -470,6 +501,31 @@ const styles = StyleSheet.create({
   },
   rightArrow: {
     right: 14,
+  },
+  arrowButtonHovered: {
+    transform: [{ scale: 1.08 }],
+    borderColor: 'rgba(235, 45, 45, 0.75)',
+    backgroundColor: '#241212',
+    shadowColor: '#e50914',
+    shadowOffset: { width: 0, height: 0 },
+    shadowOpacity: 0.65,
+    shadowRadius: 12,
+    elevation: 8,
+    ...(Platform.OS === 'web'
+      ? ({
+          boxShadow: '0 0 14px 2px rgba(235, 45, 45, 0.6), 0 0 24px 4px rgba(220, 20, 20, 0.3)',
+        } as any)
+      : {}),
+  },
+  arrowButtonPressed: {
+    transform: [{ scale: 0.95 }],
+    backgroundColor: '#2b1010',
+    borderColor: 'rgba(235, 45, 45, 0.9)',
+    shadowColor: '#e50914',
+    shadowOffset: { width: 0, height: 0 },
+    shadowOpacity: 0.7,
+    shadowRadius: 8,
+    elevation: 6,
   },
   arrowDisabled: {
     opacity: 0.22,
