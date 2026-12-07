@@ -59,8 +59,8 @@ Antes de instalar y ejecutar el proyecto, asegúrate de tener instalado en tu eq
 
 1. **Clonar el repositorio**
    ```bash
-   git clone <https://github.com/Martin-fb-28/EcommerceAbyss.git>
-   cd ecommerce_ropa
+   git clone https://github.com/Martin-fb-28/EcommerceAbyss.git
+   cd EcommerceAbyss
    ```
 
 2. **Instalar las dependencias del proyecto**
