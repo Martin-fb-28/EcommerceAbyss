@@ -67,11 +67,6 @@ Antes de instalar y ejecutar el proyecto, asegúrate de tener instalado en tu eq
    ```bash
    npm install
    ```
-   > **Nota:** Si `npm` muestra un conflicto de *peer dependencies* (`ERESOLVE`), ejecuta:
-   > ```bash
-   > npm install --legacy-peer-deps
-   > ```
-
 ---
 
 ## Cómo ejecutar la aplicación
