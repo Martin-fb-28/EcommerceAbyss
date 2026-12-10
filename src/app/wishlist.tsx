@@ -12,6 +12,8 @@ import {
 import { useRouter } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Ionicons from '@expo/vector-icons/Ionicons';
+import Feather from '@expo/vector-icons/Feather';
+import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 import { useWishlist } from '../context/WishlistContext';
 import { useCart } from '../context/CartContext';
 import { localImages } from '../data/imageMap';
@@ -71,7 +73,7 @@ export default function WishlistScreen() {
             onPress={() => router.push('/cart')}
             activeOpacity={0.8}
           >
-            <Ionicons name="cart-outline" size={18} color="#000" />
+            <Feather name="shopping-bag" size={17} color="#000" />
             <View style={styles.cartBadge}>
               <Text style={styles.cartText}>{totalCount}</Text>
             </View>
@@ -81,7 +83,7 @@ export default function WishlistScreen() {
 
       {wishlist.length === 0 ? (
         <View style={styles.emptyContainer}>
-          <Ionicons name="heart-outline" size={70} color="#444" />
+          <MaterialCommunityIcons name="cards-heart-outline" size={70} color="#444" />
           <Text style={styles.emptyTitle}>Tu lista de deseados está vacía</Text>
           <Text style={styles.emptySubtitle}>
             Guarda tus prendas favoritas con el corazón para verlas o comprarlas luego.
@@ -125,7 +127,7 @@ export default function WishlistScreen() {
                       hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
                       accessibilityLabel="Quitar de deseados"
                     >
-                      <Ionicons name="heart" size={20} color="#ef4444" />
+                      <MaterialCommunityIcons name="cards-heart" size={20} color="#ef4444" />
                     </TouchableOpacity>
                   </View>
 
@@ -146,11 +148,19 @@ export default function WishlistScreen() {
                       onPress={() => handleMoveToCart(item)}
                       activeOpacity={0.8}
                     >
-                      <Ionicons
-                        name={isJustAdded ? 'checkmark-circle' : 'cart-outline'}
-                        size={15}
-                        color={isJustAdded ? '#052e16' : '#000'}
-                      />
+                      {isJustAdded ? (
+                        <Ionicons
+                          name="checkmark-circle"
+                          size={15}
+                          color="#052e16"
+                        />
+                      ) : (
+                        <Feather
+                          name="shopping-bag"
+                          size={14}
+                          color="#000"
+                        />
+                      )}
                       <Text
                         style={[
                           styles.addCartBtnText,

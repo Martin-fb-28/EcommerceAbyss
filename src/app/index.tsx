@@ -16,6 +16,8 @@ import {
 import { useRouter } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Ionicons from '@expo/vector-icons/Ionicons';
+import Feather from '@expo/vector-icons/Feather';
+import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 
 import productosData from '../data/productos.json';
 import { localImages } from '../data/imageMap';
@@ -268,9 +270,9 @@ export default function Index() {
             activeOpacity={0.8}
             accessibilityLabel="Lista de deseados"
           >
-            <Ionicons
-              name={wishlistCount > 0 ? 'heart' : 'heart-outline'}
-              size={18}
+            <MaterialCommunityIcons
+              name={wishlistCount > 0 ? 'cards-heart' : 'cards-heart-outline'}
+              size={19}
               color={wishlistCount > 0 ? '#ef4444' : '#fff'}
             />
             <View style={styles.wishlistBadge}>
@@ -283,7 +285,7 @@ export default function Index() {
             onPress={() => router.push('/cart')}
             activeOpacity={0.8}
           >
-            <Ionicons name="cart-outline" size={20} color="#000" />
+            <Feather name="shopping-bag" size={18} color="#000" />
             <View style={styles.cartBadge}>
               <Text style={styles.cartText}>{totalCount}</Text>
             </View>

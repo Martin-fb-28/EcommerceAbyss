@@ -12,6 +12,7 @@ import {
 import { useRouter } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Ionicons from '@expo/vector-icons/Ionicons';
+import Feather from '@expo/vector-icons/Feather';
 import { useCart } from '../context/CartContext';
 import { localImages } from '../data/imageMap';
 
@@ -94,7 +95,7 @@ export default function CartScreen() {
         </View>
       ) : items.length === 0 ? (
         <View style={styles.emptyContainer}>
-          <Ionicons name="cart-outline" size={70} color="#444" />
+          <Feather name="shopping-bag" size={66} color="#444" />
           <Text style={styles.emptyTitle}>Tu carrito está vacío</Text>
           <Text style={styles.emptySubtitle}>
             Explora nuestra colección y añade prendas a tu cesta.

@@ -2,6 +2,8 @@ import React, { useState, useRef, useEffect } from 'react';
 import { StyleSheet, Text, View, Image, TouchableOpacity, Pressable, Platform } from 'react-native';
 
 import Ionicons from '@expo/vector-icons/Ionicons';
+import Feather from '@expo/vector-icons/Feather';
+import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 import { useWishlist } from '../context/WishlistContext';
 
 export interface Product {
@@ -119,8 +121,8 @@ export default function ProductCard({ product, imageSource, onAddToCart, onPress
                 hitSlop={{ top: 6, bottom: 6, left: 6, right: 6 }}
                 accessibilityLabel={isFavorite ? 'Quitar de deseados' : 'Añadir a deseados'}
               >
-                <Ionicons
-                  name={isFavorite ? 'heart' : 'heart-outline'}
+                <MaterialCommunityIcons
+                  name={isFavorite ? 'cards-heart' : 'cards-heart-outline'}
                   size={16}
                   color={isFavorite ? '#ef4444' : '#fff'}
                 />
@@ -137,12 +139,21 @@ export default function ProductCard({ product, imageSource, onAddToCart, onPress
                 onPress={handleAddToCartPress}
                 activeOpacity={0.8}
               >
-                <Ionicons
-                  name={isAdded ? 'checkmark-circle' : 'cart-outline'}
-                  size={15}
-                  color={isAdded ? '#052e16' : '#000'}
-                  style={styles.buttonIcon}
-                />
+                {isAdded ? (
+                  <Ionicons
+                    name="checkmark-circle"
+                    size={15}
+                    color="#052e16"
+                    style={styles.buttonIcon}
+                  />
+                ) : (
+                  <Feather
+                    name="shopping-bag"
+                    size={14}
+                    color="#000"
+                    style={styles.buttonIcon}
+                  />
+                )}
                 <Text style={[styles.buttonText, isAdded && styles.buttonTextSuccess]}>
                   {isAdded ? '¡Añadido!' : 'Añadir'}
                 </Text>

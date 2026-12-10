@@ -13,6 +13,7 @@ import {
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Ionicons from '@expo/vector-icons/Ionicons';
+import Feather from '@expo/vector-icons/Feather';
 
 import productosData from '../../data/productos.json';
 import { localImages } from '../../data/imageMap';
@@ -175,7 +176,7 @@ export default function ProductDetailScreen() {
           onPress={() => router.push('/cart')}
           activeOpacity={0.8}
         >
-          <Ionicons name="cart-outline" size={20} color="#000" />
+          <Feather name="shopping-bag" size={18} color="#000" />
           <View style={styles.cartBadge}>
             <Text style={styles.cartText}>{totalCount}</Text>
           </View>
@@ -329,18 +330,21 @@ export default function ProductDetailScreen() {
           disabled={isTallaAgotada}
           activeOpacity={0.8}
         >
-          <Ionicons
-            name={
-              isTallaAgotada
-                ? 'close-circle-outline'
-                : agregadoMensaje
-                ? 'checkmark-circle'
-                : 'cart'
-            }
-            size={20}
-            color={isTallaAgotada ? '#777' : '#000'}
-            style={{ marginRight: 8 }}
-          />
+          {isTallaAgotada || agregadoMensaje ? (
+            <Ionicons
+              name={isTallaAgotada ? 'close-circle-outline' : 'checkmark-circle'}
+              size={20}
+              color={isTallaAgotada ? '#777' : '#000'}
+              style={{ marginRight: 8 }}
+            />
+          ) : (
+            <Feather
+              name="shopping-bag"
+              size={18}
+              color="#000"
+              style={{ marginRight: 8 }}
+            />
+          )}
           <Text
             style={[
               styles.addButtonText,
